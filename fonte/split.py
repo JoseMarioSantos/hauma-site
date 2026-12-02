@@ -24,6 +24,7 @@ COMO = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'como.html'
 _rd = lambda n: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n), encoding='utf-8').read()
 MODELAGEM = _rd('modelagem.html')
 MOTOR = _rd('motor.html')
+RESUMO = _rd('resumo_home.html')  # resumo de S2 e S7 na página inicial; as versões completas ficam em Sobre
 ART_ECON, ART_CURVA, NOT_LISTA, ART_CTRL, ART_CRESCER = _rd('art_econ.html'), _rd('art_curva.html'), _rd('noticias_lista.html'), _rd('art_ctrl.html'), _rd('art_crescer.html')
 EXTRA_TITLES = {'/noticias/crescer-com-retorno': 'Crescer não basta: retorno, caixa e ciclos', '/noticias/controladoria-estrategica': 'Controladoria Estratégica', '/noticias/economista-na-empresa': 'Sua empresa precisa de um economista?', '/noticias/curva-de-juros': 'Além da Selic: o que a curva de juros mostra'}
 prefix = src[:sec_start]
@@ -51,7 +52,7 @@ MENU = [
     ('contato', 'Contato', [('/contato', 'Contato')]),
 ]
 LINK = {
-    '#inicio': '/', '#problema': '/#problema', '#comparativo': '/#comparativo',
+    '#inicio': '/', '#problema': '/sobre/para-quem#problema', '#comparativo': '/sobre/nossa-visao#comparativo',
     '#sobre': '/sobre', '#diferencial': '/servicos/como-trabalhamos#diferencial', '#visao': '/sobre/nossa-visao', '#para-quem': '/sobre/para-quem',
     '#servicos': '/servicos', '#como-trabalhamos': '/servicos/como-trabalhamos', '#metodologia': '/servicos/como-trabalhamos#metodologia',
     '#contratacao': '/servicos/contratacao', '#faq': '/servicos/duvidas',
@@ -171,10 +172,10 @@ CONTACT = ('<!-- ==================== DADOS DE CONTATO ==================== -->\
 
 # (file, group, path, body)
 PAGES = [
-    ('index', 'home', '/', [S['1'], S['2'], S['7'], CTA]),
+    ('index', 'home', '/', [S['1'], RESUMO, CTA]),
     ('sobre', 'sobre', '/sobre', [QUEM]),
-    ('sobre/nossa-visao', 'sobre', '/sobre/nossa-visao', [VISAO]),
-    ('sobre/para-quem', 'sobre', '/sobre/para-quem', [S['6']]),
+    ('sobre/nossa-visao', 'sobre', '/sobre/nossa-visao', [VISAO, S['7']]),
+    ('sobre/para-quem', 'sobre', '/sobre/para-quem', [S['6'], S['2']]),
     ('servicos', 'servicos', '/servicos', [SERVICOS]),
     ('servicos/modelagem-de-a-a-z', 'servicos', '/servicos/modelagem-de-a-a-z', [MODELAGEM]),
     ('servicos/motor-de-modelagem', 'servicos', '/servicos/motor-de-modelagem', [MOTOR]),
