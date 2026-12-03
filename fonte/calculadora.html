@@ -1,0 +1,75 @@
+<!-- ==================== CALCULADORA DO CICLO DE CAIXA ==================== -->
+<section id="calculadora" class="px-margin-mobile py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-sm max-w-3xl">
+<span class="font-label-badge text-label-badge uppercase tracking-widest text-secondary">Ferramenta gratuita</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Calculadora do ciclo de caixa</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Descubra por quantos dias a sua empresa financia a própria operação e quanto caixa fica preso no capital de giro. Os dados ficam só no seu navegador: nada é enviado nem guardado.</p>
+</div>
+
+<div class="grid lg:grid-cols-[1fr_1.1fr] gap-space-lg items-start">
+<form id="calc-form" class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm" autocomplete="off" novalidate>
+<label class="flex flex-col gap-1"><span class="font-label-executive text-label-executive uppercase text-on-surface">Faturamento anual (R$ milhões)</span>
+<input id="c-rec" type="number" inputmode="decimal" min="0" step="0.1" value="30" class="h-11 px-3 rounded-lg bg-surface-container-low border border-outline-variant font-body-lg text-body-lg text-on-surface"/></label>
+<label class="flex flex-col gap-1"><span class="font-label-executive text-label-executive uppercase text-on-surface">Custo dos produtos ou serviços vendidos (% do faturamento)</span>
+<input id="c-cpv" type="number" inputmode="decimal" min="0" max="100" step="1" value="60" class="h-11 px-3 rounded-lg bg-surface-container-low border border-outline-variant font-body-lg text-body-lg text-on-surface"/></label>
+<div class="grid grid-cols-3 gap-space-sm">
+<label class="flex flex-col gap-1"><span class="font-label-executive text-label-executive uppercase text-on-surface">Recebimento</span>
+<input id="c-pmr" type="number" inputmode="numeric" min="0" step="1" value="60" class="h-11 px-3 rounded-lg bg-surface-container-low border border-outline-variant font-body-lg text-body-lg text-on-surface"/><span class="font-body-sm text-body-sm text-on-surface-variant">dias de prazo (PMR)</span></label>
+<label class="flex flex-col gap-1"><span class="font-label-executive text-label-executive uppercase text-on-surface">Estoque</span>
+<input id="c-pme" type="number" inputmode="numeric" min="0" step="1" value="45" class="h-11 px-3 rounded-lg bg-surface-container-low border border-outline-variant font-body-lg text-body-lg text-on-surface"/><span class="font-body-sm text-body-sm text-on-surface-variant">dias de prazo (PME)</span></label>
+<label class="flex flex-col gap-1"><span class="font-label-executive text-label-executive uppercase text-on-surface">Pagamento</span>
+<input id="c-pmp" type="number" inputmode="numeric" min="0" step="1" value="30" class="h-11 px-3 rounded-lg bg-surface-container-low border border-outline-variant font-body-lg text-body-lg text-on-surface"/><span class="font-body-sm text-body-sm text-on-surface-variant">dias de prazo (PMP)</span></label>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Os valores já preenchidos são só um exemplo. Troque pelos números da sua empresa.</p>
+</form>
+
+<div class="flex flex-col gap-space-sm" aria-live="polite">
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm"><span class="font-label-badge text-label-badge uppercase tracking-widest text-on-surface-variant">Ciclo operacional</span><p class="font-title-metric text-title-metric text-on-surface pt-1" id="r-co">—</p><p class="font-body-sm text-body-sm text-on-surface-variant">estoque + recebimento</p></div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm"><span class="font-label-badge text-label-badge uppercase tracking-widest text-on-surface-variant">Ciclo de caixa</span><p class="font-title-metric text-title-metric text-secondary pt-1" id="r-cc">—</p><p class="font-body-sm text-body-sm text-on-surface-variant">dias que a empresa financia</p></div>
+</div>
+<div class="bg-[#13233a] text-white p-space-md rounded-xl flex flex-col gap-1">
+<span class="font-label-badge text-label-badge uppercase tracking-widest text-[#e9c349]">Caixa preso no capital de giro</span>
+<p class="font-title-metric text-title-metric text-white pt-1" id="r-ncg">—</p>
+<p class="font-body-md text-body-md text-white/85" id="r-txt"></p>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-1">
+<span class="font-label-badge text-label-badge uppercase tracking-widest text-on-surface-variant">Quanto vale cada ajuste</span>
+<ul class="flex flex-col gap-1 font-body-md text-body-md text-on-surface" id="r-sens"></ul>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col gap-space-xs font-body-sm text-body-sm text-outline max-w-3xl">
+<p><strong class="text-on-surface-variant">Como o cálculo é feito:</strong> ciclo de caixa = prazo de recebimento + prazo de estoque − prazo de pagamento. O caixa preso é uma estimativa simples: faturamento por dia × prazo de recebimento + custo por dia × (prazo de estoque − prazo de pagamento), com ano de 365 dias.</p>
+<p>É uma conta de referência: não considera tributos, sazonalidade, inadimplência nem a diferença entre linhas de produto. Para uma leitura precisa, o diagnóstico trabalha com os dados reais da empresa.</p>
+</div>
+
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col sm:flex-row gap-space-sm sm:items-center sm:justify-between">
+<p class="font-headline-sm text-headline-sm text-on-surface">Quer saber onde está o caixa preso na sua empresa?</p>
+<a class="inline-flex items-center justify-center gap-2 h-12 px-space-md rounded-lg bg-secondary text-on-secondary font-label-executive text-label-executive uppercase tracking-wider hover:brightness-110 shrink-0" href="/servicos/diagnostico-financeiro"><span class="material-symbols-outlined text-[18px]">analytics</span>Conheça o diagnóstico</a>
+</div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  var n=function(id){var v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>=0?v:0};
+  var usou=false;
+  function calc(){
+    var rec=n('c-rec')*1e6, cpv=Math.min(n('c-cpv'),100)/100*rec, pmr=n('c-pmr'), pme=n('c-pme'), pmp=n('c-pmp');
+    var rd=rec/365, cd=cpv/365, co=pmr+pme, cc=co-pmp, ncg=rd*pmr+cd*(pme-pmp);
+    $('r-co').textContent=co.toLocaleString('pt-BR')+' dias';
+    $('r-cc').textContent=cc.toLocaleString('pt-BR')+' dias';
+    $('r-ncg').textContent=rec>0?brl.format(Math.max(ncg,0)):'—';
+    $('r-txt').textContent=rec<=0?'Informe o faturamento anual para ver o valor.':
+      (ncg<=0?'Os fornecedores financiam a sua operação: o prazo de pagamento cobre o ciclo.':
+      'É o dinheiro que fica parado entre pagar fornecedores, manter estoque e receber dos clientes.');
+    var s=[['Receber 10 dias antes',rd*10],['Girar o estoque 10 dias mais rápido',cd*10],['Pagar fornecedores 10 dias depois',cd*10]];
+    $('r-sens').innerHTML=rec>0?s.map(function(x){return '<li class="flex justify-between gap-2"><span>'+x[0]+'</span><strong class="text-secondary">libera '+brl.format(x[1])+'</strong></li>'}).join(''):'<li>—</li>';
+  }
+  $('calc-form').addEventListener('input',function(){calc();if(!usou&&window.umami){usou=true;window.umami.track('Calculadora usada')}});
+  $('calc-form').addEventListener('submit',function(e){e.preventDefault()});
+  calc();
+})();
+</script>
+</section>

@@ -221,18 +221,49 @@ _perg = ('<ol class="flex flex-col gap-2 bg-surface-container p-space-md rounded
 T_CRESCER = 'Crescer não basta: retorno, caixa e capacidade de atravessar ciclos'
 art_crescer = artigo('artigo', T_CRESCER, paras(CRESCER_A) + '\n' + _riscos + '\n' + paras(CRESCER_B) + '\n' + _perg + '\n' + paras(CRESCER_C) + '\n' + CRESCER_FECHO)
 
+# ---------- PIB do 3º trimestre de 2026 ----------
+PIB_A = """
+O PIB brasileiro caiu 0,4% no terceiro trimestre de 2026 em relação ao trimestre anterior, segundo o IBGE. É a primeira queda trimestral desde o segundo trimestre de 2021. O IBGE também revisou para baixo o primeiro semestre: alta de 1,0% no primeiro trimestre e de 0,3% no segundo. Na comparação com o terceiro trimestre de 2025, a economia ainda cresce 1,1%.
+
+O número em si é pequeno. O que preocupa é a composição. O consumo das famílias recuou pela segunda vez seguida, algo que não acontecia desde 2020, e o investimento (formação bruta de capital fixo) caiu 0,7%. Os serviços, cerca de 70% da economia, recuaram 0,4%, puxados pelo comércio. A indústria cresceu 1,0%, e a agropecuária, 0,6%, mas desacelerou bastante depois de um primeiro semestre forte.
+
+A leitura é clara: juros altos por mais tempo, com a Selic mantida em 13,75% em novembro, e famílias endividadas estão esfriando a demanda, mesmo com o mercado de trabalho ainda firme. Parte do mercado já fala em risco de recessão técnica, que são dois trimestres seguidos de queda. Não é o cenário de todos, mas entrou no radar.
+"""
+PIB_B = """
+Para as empresas, a pergunta não é se o PIB vai cair mais um pouco. É quanto do caixa está exposto a um cenário de vendas mais fracas e juros altos por mais tempo. Cinco cuidados para os próximos meses:
+"""
+PIB_LISTA = [
+    ('<strong class="text-on-surface">Refaça o orçamento de 2027 com cenários.</strong> Monte ao menos um cenário base e um de estresse, com vendas menores e prazos de recebimento mais longos, e defina antes o que muda em cada um.'),
+    ('<strong class="text-on-surface">Proteja o capital de giro.</strong> Consumidor endividado atrasa pagamentos, e o atraso sobe pela cadeia. Acompanhe a inadimplência por cliente e revise prazos e limites de crédito.'),
+    ('<strong class="text-on-surface">Reveja a dívida.</strong> Com juros altos por mais tempo, alongue prazos, evite dívida curta financiando investimento longo e confira se os covenants aguentam uma queda de margem.'),
+    ('<strong class="text-on-surface">Priorize o Capex.</strong> Mantenha os projetos com retorno acima do custo de capital e adie os que não se pagam nesse cenário de juros.'),
+    ('<strong class="text-on-surface">Olhe o setor, não só a média.</strong> Comércio e serviços sentem primeiro. Indústria e agro ainda crescem, mas o agro já perdeu fôlego.'),
+]
+PIB_C = """
+Desaceleração não é sinônimo de crise, mas pune quem descobre o problema de caixa depois que ele aparece. A empresa que enxerga o caixa com antecedência ajusta o ritmo com calma. A que olha só para trás ajusta com pressa.
+"""
+_pib_lista = ('<ul class="flex flex-col gap-2 bg-surface-container p-space-md rounded-xl shadow-sm">' + ''.join(
+    '<li class="flex gap-3"><span class="material-symbols-outlined text-[20px] text-secondary mt-0.5">check_circle</span><span>%s</span></li>' % t for t in PIB_LISTA) + '</ul>')
+PIB_CALC = ('<p class="font-body-md text-body-md">Para uma conta rápida de quanto caixa está preso no seu capital de giro, use a '
+            '<a class="font-semibold text-secondary underline underline-offset-4" href="/servicos/calculadora-ciclo-de-caixa">calculadora do ciclo de caixa</a>.</p>')
+PIB_FONTE = ('<p class="font-body-sm text-body-sm text-outline border-t border-outline-variant pt-space-sm">'
+             'Fonte dos dados: IBGE, Contas Nacionais Trimestrais, divulgadas em 2 de dezembro de 2026. Selic: Banco Central do Brasil.</p>')
+T_PIB = 'PIB cai no 3º trimestre: o que muda para o caixa das empresas'
+art_pib = artigo('artigo', T_PIB, paras(PIB_A) + '\n' + paras(PIB_B) + '\n' + _pib_lista + '\n' + paras(PIB_C) + '\n' + PIB_CALC, PIB_FONTE)
+
 lista = ('<!-- ==================== LISTA DE ARTIGOS ==================== -->\n'
          '<section id="artigos" class="px-margin-mobile py-space-xl flex flex-col gap-space-md">'
          '<div class="flex flex-col gap-space-xs">'
          '<span class="font-label-badge text-label-badge uppercase tracking-widest text-secondary">Conteúdo</span>'
          '<h1 class="font-headline-lg text-headline-lg text-on-surface">Notícias e Artigos</h1></div>'
          '<div class="grid sm:grid-cols-2 gap-space-md">'
+         + card('/noticias/pib-terceiro-trimestre-2026', T_PIB, 'A economia encolheu pela primeira vez desde 2021. O que os dados do IBGE mostram e cinco cuidados com o caixa, a dívida e o orçamento de 2027.', 'trending_down')
          + card('/noticias/crescer-com-retorno', T_CRESCER, 'Crescimento, EBITDA positivo e expansão não bastam: por que retorno sobre o capital e geração de caixa definem a saúde da empresa.', 'trending_up')
          + card('/noticias/controladoria-estrategica', T_CTRL, 'Mais do que relatórios: como a controladoria conecta números, indicadores e estratégia para apoiar decisões que geram valor.', 'monitoring', '/img/controladoria-capa.webp')
          + card('/noticias/economista-na-empresa', T_ECON, 'Economia de empresas vai muito além de câmbio, juros e inflação, e é a empresa familiar de médio porte que mais perde sem essa leitura.', 'domain')
          + card('/noticias/curva-de-juros', T_CURVA, 'A diferença entre o juro de hoje e os juros que o mercado negocia para o futuro, e o que isso muda para a sua empresa.', 'show_chart')
          + '</div></section>\n')
 
-for name, frag in [('art_crescer.html', art_crescer), ('art_ctrl.html', art_ctrl), ('art_econ.html', art_econ), ('art_curva.html', art_curva), ('noticias_lista.html', lista)]:
+for name, frag in [('art_pib.html', art_pib), ('art_crescer.html', art_crescer), ('art_ctrl.html', art_ctrl), ('art_econ.html', art_econ), ('art_curva.html', art_curva), ('noticias_lista.html', lista)]:
     open(os.path.join(D, name), 'w', encoding='utf-8').write(frag)
 print('ok')
