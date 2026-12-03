@@ -27,10 +27,11 @@ MOTOR = _rd('motor.html')
 DIAGNOSTICO = _rd('diagnostico.html')
 CALCULADORA = _rd('calculadora.html')
 CASOS, ART_PIB = _rd('casos.html'), _rd('art_pib.html')
+NAO_ENC, PRIVACIDADE = _rd('nao_encontrada.html'), _rd('privacidade.html')
 SETOR_AGRO, SETOR_BIO = _rd('setor_agronegocio.html'), _rd('setor_bioenergia.html')
 RESUMO = _rd('resumo_home.html')  # resumo de S2 e S7 na página inicial; as versões completas ficam em Sobre
 ART_ECON, ART_CURVA, NOT_LISTA, ART_CTRL, ART_CRESCER = _rd('art_econ.html'), _rd('art_curva.html'), _rd('noticias_lista.html'), _rd('art_ctrl.html'), _rd('art_crescer.html')
-EXTRA_TITLES = {'/noticias/pib-terceiro-trimestre-2026': 'PIB cai no 3º trimestre: o que muda para o caixa das empresas', '/servicos/consultoria-financeira-agronegocio': 'Consultoria financeira para o agronegócio', '/servicos/consultoria-financeira-bioenergia': 'Consultoria financeira para bioenergia', '/servicos/calculadora-ciclo-de-caixa': 'Calculadora do ciclo de caixa', '/noticias/crescer-com-retorno': 'Crescer não basta: retorno, caixa e ciclos', '/noticias/controladoria-estrategica': 'Controladoria Estratégica', '/noticias/economista-na-empresa': 'Sua empresa precisa de um economista?', '/noticias/curva-de-juros': 'Além da Selic: o que a curva de juros mostra'}
+EXTRA_TITLES = {'/privacidade': 'Política de privacidade', '/noticias/pib-terceiro-trimestre-2026': 'PIB cai no 3º trimestre: o que muda para o caixa das empresas', '/servicos/consultoria-financeira-agronegocio': 'Consultoria financeira para o agronegócio', '/servicos/consultoria-financeira-bioenergia': 'Consultoria financeira para bioenergia', '/servicos/calculadora-ciclo-de-caixa': 'Calculadora do ciclo de caixa', '/noticias/crescer-com-retorno': 'Crescer não basta: retorno, caixa e ciclos', '/noticias/controladoria-estrategica': 'Controladoria Estratégica', '/noticias/economista-na-empresa': 'Sua empresa precisa de um economista?', '/noticias/curva-de-juros': 'Além da Selic: o que a curva de juros mostra'}
 prefix = src[:sec_start]
 suffix = src[sec_end:]
 
@@ -198,6 +199,8 @@ PAGES = [
     ('noticias/economista-na-empresa', 'noticias', '/noticias/economista-na-empresa', [ART_ECON]),
     ('noticias/curva-de-juros', 'noticias', '/noticias/curva-de-juros', [ART_CURVA]),
     ('contato', 'contato', '/contato', [CONTACT, S['12']]),
+    ('privacidade', 'contato', '/privacidade', [PRIVACIDADE]),
+    ('404', 'home', '/404', [NAO_ENC]),  # o Firebase mostra public/404.html em endereços inexistentes
 ]
 
 
@@ -210,6 +213,8 @@ DESCRICOES = {
     '/servicos/diagnostico-financeiro': 'Diagnóstico Financeiro HAUMA: em 3 a 5 semanas, um raio-X da tesouraria, com prazos, dívida, estoques e investimentos, e um plano de ação para os sócios.',
     '/servicos/consultoria-financeira-agronegocio': 'Consultoria financeira para o agronegócio: fluxo de caixa alinhado à safra, cenários de preço e câmbio, dívida rural, orçamento por cultura e viabilidade de projetos.',
     '/servicos/consultoria-financeira-bioenergia': 'Consultoria financeira para bioenergia: caixa de safra e entressafra, cenários de mix e preços, Capex, cogeração, biogás, dívida e valuation.',
+    '/privacidade': 'Política de privacidade da HAUMA Soluções Empresariais: quais dados o site trata, para quê, com quem compartilha e quais são os seus direitos pela LGPD.',
+    '/404': 'Página não encontrada.',
     '/sobre/casos': 'Casos e experiências da HAUMA: orçamento, projeção de caixa, capital de giro, controladoria do zero e valuation em indústria, bioenergia e logística.',
     '/noticias/pib-terceiro-trimestre-2026': 'O PIB caiu 0,4% no 3º trimestre de 2026. O que os dados do IBGE mostram e cinco cuidados com o caixa, a dívida e o orçamento de 2027.',
     '/servicos/calculadora-ciclo-de-caixa': 'Calculadora gratuita do ciclo de caixa: descubra por quantos dias sua empresa financia a operação e quanto caixa fica preso no capital de giro.',
@@ -231,7 +236,9 @@ WIDTH_CSS = ('@media (min-width:1024px){main section,footer{padding-left:max(2re
              'padding-right:max(2rem,calc((100% - 72rem)/2))!important;}}')
 
 for fname, group, path, body in PAGES:
-    if group == 'home':
+    if path == '/404':
+        title = 'Página não encontrada | HAUMA Consultoria'
+    elif group == 'home':
         title = 'HAUMA Consultoria | Consultoria empresarial e financeira em Bebedouro – SP'
     else:
         g = [m for m in MENU if m[0] == group][0]
@@ -242,6 +249,8 @@ for fname, group, path, body in PAGES:
     pre = pre.replace('content="HAUMA Consultoria"/>', 'content="%s"/>' % title, 1)
     pre = pre.replace('<link rel="canonical" href="%s/"/>' % BASE, '<link rel="canonical" href="%s%s"/>' % (BASE, path), 1)
     pre = pre.replace('<meta property="og:url" content="%s/"/>' % BASE, '<meta property="og:url" content="%s%s"/>' % (BASE, path), 1)
+    if path == '/404':  # não indexar e sem endereço canônico
+        pre = pre.replace('<link rel="canonical" href="%s/404"/>' % BASE, '<meta name="robots" content="noindex"/>', 1)
     d = DESCRICOES[path].replace('&', '&amp;')
     assert pre.count(OLD_DESC) == 1
     pre = pre.replace(OLD_DESC, '<meta name="description" content="%s"/><meta property="og:description" content="%s"/>' % (d, d), 1)
@@ -260,7 +269,7 @@ import datetime
 hoje = datetime.date.today().isoformat()
 EXTRA_URLS = ['/servicos/motor-de-modelagem-demonstracao']  # páginas geradas fora deste script (fonte/demo/gerar_demo.js)
 urls = ''.join('  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (BASE, path, hoje)
-               for path in [p for _, _, p, _ in PAGES] + EXTRA_URLS)
+               for path in [p for _, _, p, _ in PAGES if p != '/404'] + EXTRA_URLS)
 open(os.path.join(pub, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
 open(os.path.join(pub, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(

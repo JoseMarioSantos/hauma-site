@@ -251,6 +251,37 @@ PIB_FONTE = ('<p class="font-body-sm text-body-sm text-outline border-t border-o
 T_PIB = 'PIB cai no 3º trimestre: o que muda para o caixa das empresas'
 art_pib = artigo('artigo', T_PIB, paras(PIB_A) + '\n' + paras(PIB_B) + '\n' + _pib_lista + '\n' + paras(PIB_C) + '\n' + PIB_CALC, PIB_FONTE)
 
+# ---------- data de publicação e dados para o Google (schema.org Article) ----------
+import json
+_MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']
+def publicado(html_art, caminho, titulo, iso, resumo):
+    a, m, d = (int(x) for x in iso.split('-'))
+    data = '<p class="font-body-sm text-body-sm text-outline"><time datetime="%s">Publicado em %d de %s de %d</time></p>' % (iso, d, _MESES[m - 1], a)
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": titulo, "description": resumo,
+          "datePublished": iso, "dateModified": iso, "inLanguage": "pt-BR",
+          "mainEntityOfPage": "https://haumaconsultoria.com.br" + caminho,
+          "image": "https://haumaconsultoria.com.br/img/og-hauma.jpg",
+          "author": {"@type": "Person", "name": "José Mario dos Santos", "jobTitle": "Economista",
+                     "url": "https://haumaconsultoria.com.br/sobre"},
+          "publisher": {"@type": "Organization", "name": "HAUMA Soluções Empresariais",
+                        "logo": {"@type": "ImageObject", "url": "https://haumaconsultoria.com.br/logo-hauma.png"}}}
+    script = '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
+    assert html_art.count(AUTOR) == 1
+    return html_art.replace(AUTOR, AUTOR + data + script)
+
+RESUMOS = {
+    'econ': 'Economia de empresas vai muito além de câmbio, juros e inflação, e é a empresa familiar de médio porte que mais perde sem essa leitura.',
+    'curva': 'A diferença entre o juro de hoje e os juros que o mercado negocia para o futuro, e o que isso muda para a sua empresa.',
+    'ctrl': 'Mais do que relatórios: como a controladoria conecta números, indicadores e estratégia para apoiar decisões que geram valor.',
+    'crescer': 'Crescimento, EBITDA positivo e expansão não bastam: por que retorno sobre o capital e geração de caixa definem a saúde da empresa.',
+    'pib': 'A economia encolheu pela primeira vez desde 2021. O que os dados do IBGE mostram e cinco cuidados com o caixa, a dívida e o orçamento de 2027.',
+}
+art_econ = publicado(art_econ, '/noticias/economista-na-empresa', T_ECON, '2026-11-23', RESUMOS['econ'])
+art_curva = publicado(art_curva, '/noticias/curva-de-juros', T_CURVA, '2026-11-23', RESUMOS['curva'])
+art_ctrl = publicado(art_ctrl, '/noticias/controladoria-estrategica', T_CTRL, '2026-11-23', RESUMOS['ctrl'])
+art_crescer = publicado(art_crescer, '/noticias/crescer-com-retorno', T_CRESCER, '2026-11-23', RESUMOS['crescer'])
+art_pib = publicado(art_pib, '/noticias/pib-terceiro-trimestre-2026', T_PIB, '2026-12-03', RESUMOS['pib'])
+
 lista = ('<!-- ==================== LISTA DE ARTIGOS ==================== -->\n'
          '<section id="artigos" class="px-margin-mobile py-space-xl flex flex-col gap-space-md">'
          '<div class="flex flex-col gap-space-xs">'
