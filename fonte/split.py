@@ -24,6 +24,7 @@ COMO = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'como.html'
 _rd = lambda n: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n), encoding='utf-8').read()
 MODELAGEM = _rd('modelagem.html')
 MOTOR = _rd('motor.html')
+DIAGNOSTICO = _rd('diagnostico.html')
 RESUMO = _rd('resumo_home.html')  # resumo de S2 e S7 na página inicial; as versões completas ficam em Sobre
 ART_ECON, ART_CURVA, NOT_LISTA, ART_CTRL, ART_CRESCER = _rd('art_econ.html'), _rd('art_curva.html'), _rd('noticias_lista.html'), _rd('art_ctrl.html'), _rd('art_crescer.html')
 EXTRA_TITLES = {'/noticias/crescer-com-retorno': 'Crescer não basta: retorno, caixa e ciclos', '/noticias/controladoria-estrategica': 'Controladoria Estratégica', '/noticias/economista-na-empresa': 'Sua empresa precisa de um economista?', '/noticias/curva-de-juros': 'Além da Selic: o que a curva de juros mostra'}
@@ -46,7 +47,7 @@ suffix = suffix.replace("dd.querySelectorAll('a').forEach", "dd.querySelectorAll
 # ---------- menu structure ----------
 MENU = [
     ('sobre', 'Sobre', [('/sobre', 'Quem somos'), ('/sobre/nossa-visao', 'Nossa visão'), ('/sobre/para-quem', 'Para quem é')]),
-    ('servicos', 'Serviços', [('/servicos', 'Nossos serviços'), ('/servicos/modelagem-de-a-a-z', 'Modelagem de A a Z'), ('/servicos/motor-de-modelagem', 'Motor de modelagem'), ('/servicos/como-trabalhamos', 'Como trabalhamos'),
+    ('servicos', 'Serviços', [('/servicos', 'Nossos serviços'), ('/servicos/diagnostico-financeiro', 'Diagnóstico financeiro'), ('/servicos/modelagem-de-a-a-z', 'Modelagem de A a Z'), ('/servicos/motor-de-modelagem', 'Motor de modelagem'), ('/servicos/como-trabalhamos', 'Como trabalhamos'),
                               ('/servicos/contratacao', 'Modelos de contratação'), ('/servicos/duvidas', 'Dúvidas')]),
     ('noticias', 'Notícias e Artigos', [('/noticias', 'Notícias e Artigos')]),
     ('contato', 'Contato', [('/contato', 'Contato')]),
@@ -177,6 +178,7 @@ PAGES = [
     ('sobre/nossa-visao', 'sobre', '/sobre/nossa-visao', [VISAO, S['7']]),
     ('sobre/para-quem', 'sobre', '/sobre/para-quem', [S['6'], S['2']]),
     ('servicos', 'servicos', '/servicos', [SERVICOS]),
+    ('servicos/diagnostico-financeiro', 'servicos', '/servicos/diagnostico-financeiro', [DIAGNOSTICO]),
     ('servicos/modelagem-de-a-a-z', 'servicos', '/servicos/modelagem-de-a-a-z', [MODELAGEM]),
     ('servicos/motor-de-modelagem', 'servicos', '/servicos/motor-de-modelagem', [MOTOR]),
     ('servicos/como-trabalhamos', 'servicos', '/servicos/como-trabalhamos', [COMO]),
@@ -197,6 +199,7 @@ DESCRICOES = {
     '/sobre/nossa-visao': 'Lucro não é o mesmo que rentabilidade. Por que o EBITDA não é caixa e como o EVA mostra se a sua empresa realmente cria valor.',
     '/sobre/para-quem': 'Para empresários, sócios, investidores e empresas em preparação para M&A, com faturamento acima de R$ 10 milhões por ano.',
     '/servicos': 'FP&A, controladoria, DRE gerencial, painéis em Power BI, modelagem financeira, valuation, estudos de viabilidade, gestão de caixa e governança para empresas de médio e grande porte.',
+    '/servicos/diagnostico-financeiro': 'Diagnóstico Financeiro HAUMA: em 3 a 5 semanas, um raio-X da tesouraria, com prazos, dívida, estoques e investimentos, e um plano de ação para os sócios.',
     '/servicos/modelagem-de-a-a-z': 'Modelagem de A a Z: modelo de project finance online, com 180 meses, 7 cenários, DRE, DFC e Balanço integrados e valuation por FCFF, FCFE e DDM. Assinatura HAUMA.',
     '/servicos/como-trabalhamos': 'Do alinhamento com NDA ao acompanhamento mensal: as 6 etapas do trabalho da HAUMA e o diagnóstico financeiro em 3 a 5 semanas.',
     '/servicos/motor-de-modelagem': 'Motor de Modelagem HAUMA: DRE, DFC e Balanço integrados, valuation por FCFF e FCFE, bridge de EBITDA, dívida, capital de giro e cenários. Veja a demonstração interativa.',
