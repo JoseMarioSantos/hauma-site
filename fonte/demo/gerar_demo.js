@@ -122,7 +122,7 @@ const topo = `<div class="site"><div class="in2">
   <div class="tt">Motor de Modelagem HAUMA<small>Demonstração</small></div>
   <div class="sp"></div>
   <a class="vol" href="/servicos/motor-de-modelagem">Voltar ao site</a>
-  <a class="cta" href="${WHATS}" target="_blank" rel="noopener noreferrer">Quero usar com os dados da minha empresa</a>
+  <a class="cta" data-umami-event="WhatsApp" data-umami-event-pagina="/servicos/motor-de-modelagem-demonstracao" href="${WHATS}" target="_blank" rel="noopener noreferrer">Quero usar com os dados da minha empresa</a>
 </div></div>
 <div class="aviso"><div>Demonstração com <strong>dados fictícios</strong> e premissas em modo leitura. Troque o cenário, a visão e as abas à vontade. Na versão para assinantes você edita todas as premissas e salva os seus projetos.</div></div>`;
 
@@ -138,6 +138,7 @@ const page = `<!doctype html>
 <meta property="og:description" content="${desc}">
 <link rel="canonical" href="https://haumaconsultoria.com.br/servicos/motor-de-modelagem-demonstracao">
 <link rel="icon" type="image/png" href="/favicon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ac0cc299-8dc3-4835-b7a6-a5303ff1d388" data-domains="haumaconsultoria.com.br"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 <style>${style}</style>
