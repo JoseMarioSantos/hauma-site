@@ -26,12 +26,12 @@ MODELAGEM = _rd('modelagem.html')
 MOTOR = _rd('motor.html')
 DIAGNOSTICO = _rd('diagnostico.html')
 CALCULADORA = _rd('calculadora.html')
-CASOS, ART_PIB = _rd('casos.html'), _rd('art_pib.html')
+CASOS, ART_PIB, ART_FCP = _rd('casos.html'), _rd('art_pib.html'), _rd('art_fcp.html')
 NAO_ENC, PRIVACIDADE = _rd('nao_encontrada.html'), _rd('privacidade.html')
 SETOR_AGRO, SETOR_BIO = _rd('setor_agronegocio.html'), _rd('setor_bioenergia.html')
 RESUMO = _rd('resumo_home.html')  # resumo de S2 e S7 na página inicial; as versões completas ficam em Sobre
 ART_ECON, ART_CURVA, NOT_LISTA, ART_CTRL, ART_CRESCER = _rd('art_econ.html'), _rd('art_curva.html'), _rd('noticias_lista.html'), _rd('art_ctrl.html'), _rd('art_crescer.html')
-EXTRA_TITLES = {'/privacidade': 'Política de privacidade', '/noticias/pib-terceiro-trimestre-2026': 'PIB cai no 3º trimestre: o que muda para o caixa das empresas', '/servicos/consultoria-financeira-agronegocio': 'Consultoria financeira para o agronegócio', '/servicos/consultoria-financeira-bioenergia': 'Consultoria financeira para bioenergia', '/servicos/calculadora-ciclo-de-caixa': 'Calculadora do ciclo de caixa', '/noticias/crescer-com-retorno': 'Crescer não basta: retorno, caixa e ciclos', '/noticias/controladoria-estrategica': 'Controladoria Estratégica', '/noticias/economista-na-empresa': 'Sua empresa precisa de um economista?', '/noticias/curva-de-juros': 'Além da Selic: o que a curva de juros mostra'}
+EXTRA_TITLES = {'/noticias/fluxo-de-caixa-projetado': 'Fluxo de caixa projetado para pedir crédito ao banco', '/privacidade': 'Política de privacidade', '/noticias/pib-terceiro-trimestre-2026': 'PIB cai no 3º trimestre: o que muda para o caixa das empresas', '/servicos/consultoria-financeira-agronegocio': 'Consultoria financeira para o agronegócio', '/servicos/consultoria-financeira-bioenergia': 'Consultoria financeira para bioenergia', '/servicos/calculadora-ciclo-de-caixa': 'Calculadora do ciclo de caixa', '/noticias/crescer-com-retorno': 'Crescer não basta: retorno, caixa e ciclos', '/noticias/controladoria-estrategica': 'Controladoria Estratégica', '/noticias/economista-na-empresa': 'Sua empresa precisa de um economista?', '/noticias/curva-de-juros': 'Além da Selic: o que a curva de juros mostra'}
 prefix = src[:sec_start]
 suffix = src[sec_end:]
 
@@ -193,6 +193,7 @@ PAGES = [
     ('servicos/contratacao', 'servicos', '/servicos/contratacao', [S['10']]),
     ('servicos/duvidas', 'servicos', '/servicos/duvidas', [S['11']]),
     ('noticias', 'noticias', '/noticias', [NOT_LISTA]),
+    ('noticias/fluxo-de-caixa-projetado', 'noticias', '/noticias/fluxo-de-caixa-projetado', [ART_FCP]),
     ('noticias/pib-terceiro-trimestre-2026', 'noticias', '/noticias/pib-terceiro-trimestre-2026', [ART_PIB]),
     ('noticias/crescer-com-retorno', 'noticias', '/noticias/crescer-com-retorno', [ART_CRESCER]),
     ('noticias/controladoria-estrategica', 'noticias', '/noticias/controladoria-estrategica', [ART_CTRL]),
@@ -216,6 +217,7 @@ DESCRICOES = {
     '/privacidade': 'Política de privacidade da HAUMA Soluções Empresariais: quais dados o site trata, para quê, com quem compartilha e quais são os seus direitos pela LGPD.',
     '/404': 'Página não encontrada.',
     '/sobre/casos': 'Casos e experiências da HAUMA: orçamento, projeção de caixa, capital de giro, controladoria do zero e valuation em indústria, bioenergia e logística.',
+    '/noticias/fluxo-de-caixa-projetado': 'Como montar um fluxo de caixa projetado antes de pedir crédito ao banco: seis passos, três cenários e os números que o gerente mais olha.',
     '/noticias/pib-terceiro-trimestre-2026': 'O PIB caiu 0,4% no 3º trimestre de 2026. O que os dados do IBGE mostram e cinco cuidados com o caixa, a dívida e o orçamento de 2027.',
     '/servicos/calculadora-ciclo-de-caixa': 'Calculadora gratuita do ciclo de caixa: descubra por quantos dias sua empresa financia a operação e quanto caixa fica preso no capital de giro.',
     '/servicos/modelagem-de-a-a-z': 'Modelagem de A a Z: modelo de project finance online, com 180 meses, 7 cenários, DRE, DFC e Balanço integrados e valuation por FCFF, FCFE e DDM. Assinatura HAUMA.',

@@ -251,6 +251,44 @@ PIB_FONTE = ('<p class="font-body-sm text-body-sm text-outline border-t border-o
 T_PIB = 'PIB cai no 3º trimestre: o que muda para o caixa das empresas'
 art_pib = artigo('artigo', T_PIB, paras(PIB_A) + '\n' + paras(PIB_B) + '\n' + _pib_lista + '\n' + paras(PIB_C) + '\n' + PIB_CALC, PIB_FONTE)
 
+# ---------- Fluxo de caixa projetado para pedir crédito ----------
+FCP_A = """
+Quando a empresa vai ao banco pedir crédito, a primeira pergunta do gerente, dita ou não, é sempre a mesma: com que dinheiro essa dívida será paga? A resposta não está no faturamento nem no lucro do último balanço. Está no fluxo de caixa projetado.
+
+Um bom fluxo de caixa projetado mostra, mês a mês, quanto entra, quanto sai e quanto sobra depois de pagar a operação, os impostos, os investimentos e as dívidas que já existem. Se o que sobra cobre as parcelas novas com folga, o pedido fica de pé. Se não cobre, é melhor descobrir antes da reunião do que durante.
+
+Montar essa projeção não exige software caro. Exige método. Seis passos ajudam a chegar a uma projeção que o banco leva a sério:
+"""
+FCP_PASSOS = [
+    ('<strong class="text-on-surface">Comece pelo realizado.</strong> Use os últimos 12 meses de entradas e saídas do extrato e do contas a pagar e a receber, e não só a DRE. O caixa real mostra a sazonalidade e os atrasos que o resultado contábil esconde.'),
+    ('<strong class="text-on-surface">Projete as vendas e, depois, o recebimento.</strong> Vender não é receber. Aplique os prazos médios de recebimento e a inadimplência histórica para saber em que mês cada venda vira dinheiro.'),
+    ('<strong class="text-on-surface">Separe os custos que acompanham a venda dos que não acompanham.</strong> Matéria-prima, frete e comissões sobem com o volume; folha, aluguel e sistemas, não. Essa separação mostra quanto a empresa aguenta se as vendas caírem.'),
+    ('<strong class="text-on-surface">Inclua impostos, investimentos e todas as dívidas atuais.</strong> É comum esquecer parcelamentos de tributos, leasing e cartão. O banco não esquece: ele consulta o seu endividamento total.'),
+    ('<strong class="text-on-surface">Coloque o novo crédito na conta.</strong> Lance a entrada do dinheiro, a carência, os juros e as parcelas exatamente como na proposta do banco. Assim a projeção mostra o caixa com a dívida nova, e não sem ela.'),
+    ('<strong class="text-on-surface">Faça ao menos três cenários.</strong> Base, otimista e de estresse, com vendas menores e recebimento mais lento. Se o caixa fica positivo no cenário de estresse, o pedido ganha força; se fica negativo, você sabe quanto precisa ajustar.'),
+]
+FCP_B = """
+Na conversa com o banco, três números costumam pesar mais do que qualquer apresentação bonita: a geração de caixa operacional, a relação entre a dívida total e o EBITDA, e a cobertura do serviço da dívida, ou seja, quantas vezes o caixa gerado cobre os juros e as parcelas do período. Uma projeção bem feita deixa esses três números à vista e explica as premissas por trás deles.
+
+Também vale escolher bem o crédito antes de pedir. Dívida de curto prazo para financiar investimento de longo prazo pressiona o caixa justamente quando o investimento ainda não deu retorno. Prazo, carência e garantias precisam conversar com o ciclo do negócio.
+
+O fluxo de caixa projetado não serve só para o banco. Ele mostra para os próprios sócios se o crédito é mesmo necessário, quanto pedir e em que momento. Às vezes a resposta está em liberar caixa preso em estoque ou em prazo de recebimento, e não em uma dívida nova.
+"""
+FCP_LINKS = ('<p class="font-body-md text-body-md">Para medir quanto caixa está preso no seu capital de giro, use a '
+             '<a class="font-semibold text-secondary underline underline-offset-4" href="/servicos/calculadora-ciclo-de-caixa">calculadora do ciclo de caixa</a>. '
+             'Para projetos maiores, com DRE, fluxo de caixa e balanço integrados e vários cenários, conheça a '
+             '<a class="font-semibold text-secondary underline underline-offset-4" href="/servicos/modelagem-de-a-a-z">Modelagem de A a Z</a>. '
+             'E, se quiser um olhar de fora antes de ir ao banco, o '
+             '<a class="font-semibold text-secondary underline underline-offset-4" href="/servicos/diagnostico-financeiro">Diagnóstico Financeiro HAUMA</a> '
+             'mostra em 3 a 5 semanas onde o caixa fica preso e quanto custa a dívida.</p>')
+_fcp_passos = ('<ol class="flex flex-col gap-2 bg-surface-container p-space-md rounded-xl shadow-sm">' + ''.join(
+    '<li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-[9999px] bg-secondary text-on-secondary flex items-center justify-center font-bold text-xs mt-0.5">%d</span><span>%s</span></li>' % (i + 1, t)
+    for i, t in enumerate(FCP_PASSOS)) + '</ol>')
+FCP_FECHO = ('<p class="font-headline-sm text-headline-sm italic text-on-surface border-l-4 border-secondary pl-space-md">'
+             'O banco empresta para quem mostra como vai pagar. O fluxo de caixa projetado é essa demonstração.</p>')
+T_FCP = 'Fluxo de caixa projetado: como montar o seu antes de pedir crédito ao banco'
+art_fcp = artigo('artigo', T_FCP, paras(FCP_A) + '\n' + _fcp_passos + '\n' + paras(FCP_B) + '\n' + FCP_FECHO + '\n' + FCP_LINKS)
+
 # ---------- data de publicação e dados para o Google (schema.org Article) ----------
 import json
 _MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']
@@ -274,12 +312,14 @@ RESUMOS = {
     'curva': 'A diferença entre o juro de hoje e os juros que o mercado negocia para o futuro, e o que isso muda para a sua empresa.',
     'ctrl': 'Mais do que relatórios: como a controladoria conecta números, indicadores e estratégia para apoiar decisões que geram valor.',
     'crescer': 'Crescimento, EBITDA positivo e expansão não bastam: por que retorno sobre o capital e geração de caixa definem a saúde da empresa.',
+    'fcp': 'Seis passos para montar um fluxo de caixa projetado que o banco leva a sério, e os três números que mais pesam no pedido de crédito.',
     'pib': 'A economia encolheu pela primeira vez desde 2021. O que os dados do IBGE mostram e cinco cuidados com o caixa, a dívida e o orçamento de 2027.',
 }
 art_econ = publicado(art_econ, '/noticias/economista-na-empresa', T_ECON, '2026-11-23', RESUMOS['econ'])
 art_curva = publicado(art_curva, '/noticias/curva-de-juros', T_CURVA, '2026-11-23', RESUMOS['curva'])
 art_ctrl = publicado(art_ctrl, '/noticias/controladoria-estrategica', T_CTRL, '2026-11-23', RESUMOS['ctrl'])
 art_crescer = publicado(art_crescer, '/noticias/crescer-com-retorno', T_CRESCER, '2026-11-23', RESUMOS['crescer'])
+art_fcp = publicado(art_fcp, '/noticias/fluxo-de-caixa-projetado', T_FCP, '2026-12-10', RESUMOS['fcp'])
 art_pib = publicado(art_pib, '/noticias/pib-terceiro-trimestre-2026', T_PIB, '2026-12-03', RESUMOS['pib'])
 
 lista = ('<!-- ==================== LISTA DE ARTIGOS ==================== -->\n'
@@ -288,6 +328,7 @@ lista = ('<!-- ==================== LISTA DE ARTIGOS ==================== -->\n'
          '<span class="font-label-badge text-label-badge uppercase tracking-widest text-secondary">Conteúdo</span>'
          '<h1 class="font-headline-lg text-headline-lg text-on-surface">Notícias e Artigos</h1></div>'
          '<div class="grid sm:grid-cols-2 gap-space-md">'
+         + card('/noticias/fluxo-de-caixa-projetado', T_FCP, RESUMOS['fcp'], 'account_balance')
          + card('/noticias/pib-terceiro-trimestre-2026', T_PIB, 'A economia encolheu pela primeira vez desde 2021. O que os dados do IBGE mostram e cinco cuidados com o caixa, a dívida e o orçamento de 2027.', 'trending_down')
          + card('/noticias/crescer-com-retorno', T_CRESCER, 'Crescimento, EBITDA positivo e expansão não bastam: por que retorno sobre o capital e geração de caixa definem a saúde da empresa.', 'trending_up')
          + card('/noticias/controladoria-estrategica', T_CTRL, 'Mais do que relatórios: como a controladoria conecta números, indicadores e estratégia para apoiar decisões que geram valor.', 'monitoring', '/img/controladoria-capa.webp')
@@ -295,6 +336,6 @@ lista = ('<!-- ==================== LISTA DE ARTIGOS ==================== -->\n'
          + card('/noticias/curva-de-juros', T_CURVA, 'A diferença entre o juro de hoje e os juros que o mercado negocia para o futuro, e o que isso muda para a sua empresa.', 'show_chart')
          + '</div></section>\n')
 
-for name, frag in [('art_pib.html', art_pib), ('art_crescer.html', art_crescer), ('art_ctrl.html', art_ctrl), ('art_econ.html', art_econ), ('art_curva.html', art_curva), ('noticias_lista.html', lista)]:
+for name, frag in [('art_fcp.html', art_fcp), ('art_pib.html', art_pib), ('art_crescer.html', art_crescer), ('art_ctrl.html', art_ctrl), ('art_econ.html', art_econ), ('art_curva.html', art_curva), ('noticias_lista.html', lista)]:
     open(os.path.join(D, name), 'w', encoding='utf-8').write(frag)
 print('ok')
