@@ -29,9 +29,10 @@ CALCULADORA = _rd('calculadora.html')
 CASOS, ART_PIB, ART_FCP = _rd('casos.html'), _rd('art_pib.html'), _rd('art_fcp.html')
 NAO_ENC, PRIVACIDADE = _rd('nao_encontrada.html'), _rd('privacidade.html')
 SETOR_AGRO, SETOR_BIO = _rd('setor_agronegocio.html'), _rd('setor_bioenergia.html')
+SETOR_PIZZA = _rd('setor_pizzarias.html')
 RESUMO = _rd('resumo_home.html')  # resumo de S2 e S7 na página inicial; as versões completas ficam em Sobre
 ART_ECON, ART_CURVA, NOT_LISTA, ART_CTRL, ART_CRESCER = _rd('art_econ.html'), _rd('art_curva.html'), _rd('noticias_lista.html'), _rd('art_ctrl.html'), _rd('art_crescer.html')
-EXTRA_TITLES = {'/noticias/fluxo-de-caixa-projetado': 'Fluxo de caixa projetado para pedir crédito ao banco', '/privacidade': 'Política de privacidade', '/noticias/pib-terceiro-trimestre-2026': 'PIB cai no 3º trimestre: o que muda para o caixa das empresas', '/servicos/consultoria-financeira-agronegocio': 'Consultoria financeira para o agronegócio', '/servicos/consultoria-financeira-bioenergia': 'Consultoria financeira para bioenergia', '/servicos/calculadora-ciclo-de-caixa': 'Calculadora do ciclo de caixa', '/noticias/crescer-com-retorno': 'Crescer não basta: retorno, caixa e ciclos', '/noticias/controladoria-estrategica': 'Controladoria Estratégica', '/noticias/economista-na-empresa': 'Sua empresa precisa de um economista?', '/noticias/curva-de-juros': 'Além da Selic: o que a curva de juros mostra'}
+EXTRA_TITLES = {'/servicos/sistema-para-pizzarias': 'Sistema de pedidos e gestão para pizzarias', '/noticias/fluxo-de-caixa-projetado': 'Fluxo de caixa projetado para pedir crédito ao banco', '/privacidade': 'Política de privacidade', '/noticias/pib-terceiro-trimestre-2026': 'PIB cai no 3º trimestre: o que muda para o caixa das empresas', '/servicos/consultoria-financeira-agronegocio': 'Consultoria financeira para o agronegócio', '/servicos/consultoria-financeira-bioenergia': 'Consultoria financeira para bioenergia', '/servicos/calculadora-ciclo-de-caixa': 'Calculadora do ciclo de caixa', '/noticias/crescer-com-retorno': 'Crescer não basta: retorno, caixa e ciclos', '/noticias/controladoria-estrategica': 'Controladoria Estratégica', '/noticias/economista-na-empresa': 'Sua empresa precisa de um economista?', '/noticias/curva-de-juros': 'Além da Selic: o que a curva de juros mostra'}
 prefix = src[:sec_start]
 suffix = src[sec_end:]
 
@@ -186,6 +187,7 @@ PAGES = [
     ('servicos/diagnostico-financeiro', 'servicos', '/servicos/diagnostico-financeiro', [DIAGNOSTICO]),
     ('servicos/consultoria-financeira-agronegocio', 'servicos', '/servicos/consultoria-financeira-agronegocio', [SETOR_AGRO]),
     ('servicos/consultoria-financeira-bioenergia', 'servicos', '/servicos/consultoria-financeira-bioenergia', [SETOR_BIO]),
+    ('servicos/sistema-para-pizzarias', 'servicos', '/servicos/sistema-para-pizzarias', [SETOR_PIZZA]),
     ('servicos/calculadora-ciclo-de-caixa', 'servicos', '/servicos/calculadora-ciclo-de-caixa', [CALCULADORA]),
     ('servicos/modelagem-de-a-a-z', 'servicos', '/servicos/modelagem-de-a-a-z', [MODELAGEM]),
     ('servicos/motor-de-modelagem', 'servicos', '/servicos/motor-de-modelagem', [MOTOR]),
@@ -214,6 +216,7 @@ DESCRICOES = {
     '/servicos/diagnostico-financeiro': 'Diagnóstico Financeiro HAUMA: em 3 a 5 semanas, um raio-X da tesouraria, com prazos, dívida, estoques e investimentos, e um plano de ação para os sócios.',
     '/servicos/consultoria-financeira-agronegocio': 'Consultoria financeira para o agronegócio: fluxo de caixa alinhado à safra, cenários de preço e câmbio, dívida rural, orçamento por cultura e viabilidade de projetos.',
     '/servicos/consultoria-financeira-bioenergia': 'Consultoria financeira para bioenergia: caixa de safra e entressafra, cenários de mix e preços, Capex, cogeração, biogás, dívida e valuation.',
+    '/servicos/sistema-para-pizzarias': 'Sistema de pedidos on-line e gestão para pizzarias: cardápio com meio a meio, caixa, lucro de cada pizza e a marca da pizzaria, sem comissão por pedido.',
     '/privacidade': 'Política de privacidade da HAUMA Soluções Empresariais: quais dados o site trata, para quê, com quem compartilha e quais são os seus direitos pela LGPD.',
     '/404': 'Página não encontrada.',
     '/sobre/casos': 'Casos e experiências da HAUMA: orçamento, projeção de caixa, capital de giro, controladoria do zero e valuation em indústria, bioenergia e logística.',
