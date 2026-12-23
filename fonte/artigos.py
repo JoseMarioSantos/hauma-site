@@ -289,6 +289,48 @@ FCP_FECHO = ('<p class="font-headline-sm text-headline-sm italic text-on-surface
 T_FCP = 'Fluxo de caixa projetado: como montar o seu antes de pedir crédito ao banco'
 art_fcp = artigo('artigo', T_FCP, paras(FCP_A) + '\n' + _fcp_passos + '\n' + paras(FCP_B) + '\n' + FCP_FECHO + '\n' + FCP_LINKS)
 
+# ---------- Como o banco analisa o pedido de crédito ----------
+def _numerada(itens):
+    return ('<ol class="flex flex-col gap-2 bg-surface-container p-space-md rounded-xl shadow-sm">' + ''.join(
+        '<li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-[9999px] bg-secondary text-on-secondary flex items-center justify-center font-bold text-xs mt-0.5">%d</span><span>%s</span></li>' % (i + 1, t)
+        for i, t in enumerate(itens)) + '</ol>')
+BCO_A = """
+Para o empresário, o pedido de crédito parece uma conversa com o gerente. Para o banco, é uma análise com etapas, critérios e sistemas que dão uma nota à empresa antes mesmo da reunião. Saber o que entra nessa análise ajuda a pedir o valor certo, na linha certa, e a chegar preparado.
+
+Cada banco tem a sua política, mas a lógica é parecida em todos. Seis pontos costumam pesar mais:
+"""
+BCO_OLHA = [
+    ('<strong class="text-on-surface">Capacidade de pagamento.</strong> É o ponto central. O banco quer ver se o caixa que a operação gera cobre as parcelas novas e as que já existem, com folga. Faturamento alto com caixa apertado não convence.'),
+    ('<strong class="text-on-surface">Endividamento total.</strong> O banco consulta o SCR, o sistema do Banco Central que reúne as dívidas da empresa em todas as instituições financeiras. Parcelamentos, conta garantida e cartão aparecem ali, mesmo que você não mencione.'),
+    ('<strong class="text-on-surface">Histórico de pagamento.</strong> Atrasos, protestos e restrições em cadastros pesam muito, inclusive os dos sócios. Um atraso antigo e já resolvido costuma pesar menos do que um atual.'),
+    ('<strong class="text-on-surface">Qualidade das informações.</strong> Balanço, DRE e faturamento precisam conversar entre si e com o que a empresa movimenta no banco. Números que não batem derrubam a confiança, mesmo quando a empresa é boa.'),
+    ('<strong class="text-on-surface">Garantias.</strong> Imóveis, recebíveis, aplicações, aval dos sócios ou fundos garantidores reduzem o risco do banco e podem melhorar a taxa. Mas a garantia não substitui a capacidade de pagamento: ela é a segunda linha de defesa.'),
+    ('<strong class="text-on-surface">Finalidade do crédito.</strong> Capital de giro, investimento e troca de dívida têm prazos, taxas e linhas diferentes. Pedir dinheiro curto para investimento longo, ou sem explicar para que serve, enfraquece o pedido.'),
+]
+BCO_B = """
+Com essas informações, o banco classifica o risco da empresa e define quanto pode emprestar, a que taxa e com quais garantias. Uma empresa bem organizada não muda as regras do banco, mas costuma conseguir condições melhores dentro delas.
+
+Antes de marcar a reunião, vale preparar:
+"""
+BCO_PREP = [
+    ('<strong class="text-on-surface">Consulte o próprio SCR.</strong> O Registrato, do Banco Central, é gratuito e mostra as dívidas da empresa e dos sócios do jeito que o banco vê. Assim você não é surpreendido na reunião.'),
+    ('<strong class="text-on-surface">Organize os demonstrativos.</strong> Balanço e DRE dos últimos dois anos e do ano corrente, faturamento mensal e a relação das dívidas atuais, com saldo, parcela e prazo.'),
+    ('<strong class="text-on-surface">Monte o fluxo de caixa projetado.</strong> Com o novo crédito incluído e pelo menos um cenário de estresse. É o documento que responde à pergunta principal do banco.'),
+    ('<strong class="text-on-surface">Defina valor, prazo e finalidade.</strong> Saiba quanto precisa, para quê, e qual parcela o caixa aguenta. Chegar com essa resposta pronta muda o tom da conversa.'),
+    ('<strong class="text-on-surface">Compare propostas pelo custo total.</strong> Além da taxa de juros, olhe tarifas, seguros, IOF e reciprocidades exigidas. O Custo Efetivo Total (CET) é o número que permite comparar.'),
+]
+BCO_FECHO = ('<p class="font-headline-sm text-headline-sm italic text-on-surface border-l-4 border-secondary pl-space-md">'
+             'O banco não empresta para quem fatura mais. Empresta para quem mostra, com números, como vai pagar.</p>')
+BCO_LINKS = ('<p class="font-body-md text-body-md">Para montar a projeção, veja o passo a passo em '
+             '<a class="font-semibold text-secondary underline underline-offset-4" href="/noticias/fluxo-de-caixa-projetado">fluxo de caixa projetado antes de pedir crédito</a>. '
+             'Para medir quanto caixa está preso no capital de giro, use a '
+             '<a class="font-semibold text-secondary underline underline-offset-4" href="/servicos/calculadora-ciclo-de-caixa">calculadora do ciclo de caixa</a>. '
+             'E, se quiser chegar ao banco com os números revisados por alguém de fora, o '
+             '<a class="font-semibold text-secondary underline underline-offset-4" href="/servicos/diagnostico-financeiro">Diagnóstico Financeiro HAUMA</a> '
+             'organiza a dívida, o caixa e a projeção em 3 a 5 semanas.</p>')
+T_BCO = 'Como o banco analisa o pedido de crédito da sua empresa (e o que preparar antes)'
+art_bco = artigo('artigo', T_BCO, paras(BCO_A) + '\n' + _numerada(BCO_OLHA) + '\n' + paras(BCO_B) + '\n' + _numerada(BCO_PREP) + '\n' + BCO_FECHO + '\n' + BCO_LINKS)
+
 # ---------- data de publicação e dados para o Google (schema.org Article) ----------
 import json
 _MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']
@@ -313,6 +355,7 @@ RESUMOS = {
     'ctrl': 'Mais do que relatórios: como a controladoria conecta números, indicadores e estratégia para apoiar decisões que geram valor.',
     'crescer': 'Crescimento, EBITDA positivo e expansão não bastam: por que retorno sobre o capital e geração de caixa definem a saúde da empresa.',
     'fcp': 'Seis passos para montar um fluxo de caixa projetado que o banco leva a sério, e os três números que mais pesam no pedido de crédito.',
+    'bco': 'Os seis pontos que o banco analisa antes de liberar crédito para a empresa e o que preparar antes da reunião com o gerente.',
     'pib': 'A economia encolheu pela primeira vez desde 2021. O que os dados do IBGE mostram e cinco cuidados com o caixa, a dívida e o orçamento de 2027.',
 }
 art_econ = publicado(art_econ, '/noticias/economista-na-empresa', T_ECON, '2026-11-23', RESUMOS['econ'])
@@ -320,6 +363,7 @@ art_curva = publicado(art_curva, '/noticias/curva-de-juros', T_CURVA, '2026-11-2
 art_ctrl = publicado(art_ctrl, '/noticias/controladoria-estrategica', T_CTRL, '2026-11-23', RESUMOS['ctrl'])
 art_crescer = publicado(art_crescer, '/noticias/crescer-com-retorno', T_CRESCER, '2026-11-23', RESUMOS['crescer'])
 art_fcp = publicado(art_fcp, '/noticias/fluxo-de-caixa-projetado', T_FCP, '2026-12-10', RESUMOS['fcp'])
+art_bco = publicado(art_bco, '/noticias/como-o-banco-analisa-credito', T_BCO, '2026-12-23', RESUMOS['bco'])
 art_pib = publicado(art_pib, '/noticias/pib-terceiro-trimestre-2026', T_PIB, '2026-12-03', RESUMOS['pib'])
 
 lista = ('<!-- ==================== LISTA DE ARTIGOS ==================== -->\n'
@@ -328,6 +372,7 @@ lista = ('<!-- ==================== LISTA DE ARTIGOS ==================== -->\n'
          '<span class="font-label-badge text-label-badge uppercase tracking-widest text-secondary">Conteúdo</span>'
          '<h1 class="font-headline-lg text-headline-lg text-on-surface">Notícias e Artigos</h1></div>'
          '<div class="grid sm:grid-cols-2 gap-space-md">'
+         + card('/noticias/como-o-banco-analisa-credito', T_BCO, RESUMOS['bco'], 'assured_workload')
          + card('/noticias/fluxo-de-caixa-projetado', T_FCP, RESUMOS['fcp'], 'account_balance')
          + card('/noticias/pib-terceiro-trimestre-2026', T_PIB, 'A economia encolheu pela primeira vez desde 2021. O que os dados do IBGE mostram e cinco cuidados com o caixa, a dívida e o orçamento de 2027.', 'trending_down')
          + card('/noticias/crescer-com-retorno', T_CRESCER, 'Crescimento, EBITDA positivo e expansão não bastam: por que retorno sobre o capital e geração de caixa definem a saúde da empresa.', 'trending_up')
@@ -336,6 +381,6 @@ lista = ('<!-- ==================== LISTA DE ARTIGOS ==================== -->\n'
          + card('/noticias/curva-de-juros', T_CURVA, 'A diferença entre o juro de hoje e os juros que o mercado negocia para o futuro, e o que isso muda para a sua empresa.', 'show_chart')
          + '</div></section>\n')
 
-for name, frag in [('art_fcp.html', art_fcp), ('art_pib.html', art_pib), ('art_crescer.html', art_crescer), ('art_ctrl.html', art_ctrl), ('art_econ.html', art_econ), ('art_curva.html', art_curva), ('noticias_lista.html', lista)]:
+for name, frag in [('art_bco.html', art_bco), ('art_fcp.html', art_fcp), ('art_pib.html', art_pib), ('art_crescer.html', art_crescer), ('art_ctrl.html', art_ctrl), ('art_econ.html', art_econ), ('art_curva.html', art_curva), ('noticias_lista.html', lista)]:
     open(os.path.join(D, name), 'w', encoding='utf-8').write(frag)
 print('ok')
